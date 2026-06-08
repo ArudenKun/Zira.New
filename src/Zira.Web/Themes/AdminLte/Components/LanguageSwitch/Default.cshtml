@@ -1,0 +1,31 @@
+﻿@using Microsoft.AspNetCore.Http.Extensions
+@model Zira.Web.Themes.AdminLte.Components.LanguageSwitch.LanguageSwitchViewComponentModel
+@if (Model.OtherLanguages.Any())
+{
+    <li class="nav-item dropdown">
+        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+            <span class="d-md-inline">@Model.CurrentLanguage.DisplayName</span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm">
+            @foreach (var language in Model.OtherLanguages)
+            {
+                <a class="dropdown-item"
+                   href="~/Abp/Languages/Switch?culture=@(language.CultureName)&uiCulture=@(language.UiCultureName)&returnUrl=@(System.Net.WebUtility.UrlEncode(Context.Request.GetEncodedPathAndQuery()))">@language.DisplayName</a>
+            }
+        </ul>
+    </li>
+    
+    @* <div class="dropdown"> *@
+    @*     <a class="nav-link dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" *@
+    @*        aria-haspopup="true" aria-expanded="false"> *@
+    @*         @Model.CurrentLanguage.DisplayName *@
+    @*     </a> *@
+    @*     <div class="dropdown-menu border-0 shadow-sm" aria-labelledby="dropdownMenuLink"> *@
+    @*         @foreach (var language in Model.OtherLanguages) *@
+    @*         { *@
+    @*             <a class="dropdown-item" *@
+    @*                href="~/Abp/Languages/Switch?culture=@(language.CultureName)&uiCulture=@(language.UiCultureName)&returnUrl=@(System.Net.WebUtility.UrlEncode(Context.Request.GetEncodedPathAndQuery()))">@language.DisplayName</a> *@
+    @*         } *@
+    @*     </div> *@
+    @* </div> *@
+}

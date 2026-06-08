@@ -1,0 +1,52 @@
+﻿@page
+@model Zira.Web.Pages.IndexModel
+@using Zira.Web.Menus
+@using Volo.Abp.AspNetCore.Mvc.UI.Layout
+@using Volo.Abp.AspNetCore.Mvc.UI.Theme.Shared.Pages.Shared.Components.AbpPageToolbar
+@using Zira.Web.Pages
+@inject IPageLayout PageLayout
+@{
+    ViewBag.IsFooterVisible = false;
+
+    // PageLayout.Content.Title = L["Menu:Home"].Value;
+    PageLayout.Content.BreadCrumb.ShowCurrent = false;
+    PageLayout.Content.ShowToolbar = false;
+    PageLayout.Content.MenuItemName = ZiraMenus.Home;
+}
+
+@* ReSharper disable once Razor.SectionNotResolved *@
+
+@section scripts {
+    <abp-script src="/Pages/Index.cshtml.js"/>
+}
+
+@* ReSharper disable once Razor.SectionNotResolved *@
+@if (Model.Workspaces.Count is not 0)
+{
+    @section content_toolbar {
+        @await Component.InvokeAsync(typeof(AbpPageToolbarViewComponent), new { pageName = typeof(IndexModel).FullName })
+    }
+}
+
+
+<div class="app-content-header"></div>
+<div class="app-content">
+    <ul id="WorkspaceList">
+        @foreach (var workspace in Model.Workspaces)
+        {
+            var id = $"Workspace.{workspace.Name}";
+            <li id="@id">@workspace.Name</li>
+        }
+    </ul>
+</div>
+
+@* ReSharper disable once Razor.SectionNotResolved *@
+
+@section content_footer {
+    <div class="float-end d-none d-sm-inline">Anything you want</div>
+    <strong>
+        Copyright © 2014-2026&nbsp;
+        <a href="https://adminlte.io" class="text-decoration-none">AdminLTE.io</a>.
+    </strong>
+    All rights reserved.
+}

@@ -1,0 +1,59 @@
+﻿@using Volo.Abp.UI.Navigation
+@model Volo.Abp.UI.Navigation.ApplicationMenuItem
+
+@{
+    var cssClass = Model.CssClass ?? string.Empty;
+    var isActive = cssClass.Contains("active");
+    var disabled = Model.IsDisabled ? "disabled" : string.Empty;
+    var url = string.IsNullOrEmpty(Model.Url) ? "#" : Url.IsLocalUrl(Model.Url) ? Url.Content(Model.Url.EnsureStartsWith('~')) : Model.Url;
+    var customComponentType = Model.GetComponentTypeOrDefault();
+    var elementId = string.IsNullOrWhiteSpace(Model.ElementId) ? null : Model.ElementId;
+}
+
+@if (Model.IsLeaf)
+{
+    @if (customComponentType is not null && typeof(ViewComponent).IsAssignableFrom(customComponentType))
+    {
+        @(await Component.InvokeAsync(customComponentType))
+    }
+    else
+    {
+        <li class="nav-item @cssClass @disabled" id="@elementId">
+            <a class="nav-link @(isActive ? "active" : string.Empty)" href="@url" target="@Model.Target">
+                @if (Model.Icon is not null)
+                {
+                    <i class="nav-icon @Model.Icon"></i>
+                }
+                <p>@Model.DisplayName</p>
+            </a>
+        </li>
+    }
+}
+else
+{
+    if (customComponentType is not null && typeof(ViewComponent).IsAssignableFrom(customComponentType))
+    {
+        @(await Component.InvokeAsync(customComponentType))
+    }
+    else
+    {
+        <li class="nav-item @cssClass @disabled" id="@elementId">
+            <a class="nav-link @(isActive ? "active" : string.Empty)" href="#" id="Menu_@(Model.Name)">
+                @if (Model.Icon is not null)
+                {
+                    <i class="nav-icon @Model.Icon"></i>
+                }
+                <p>
+                    @Model.DisplayName
+                    <i class="nav-arrow bi bi-chevron-right"></i>
+                </p>
+            </a>
+            <ul class="nav nav-treeview">
+                @foreach (var childMenuItem in Model.Items)
+                {
+                    @await Html.PartialAsync("~/Themes/AdminLte/Components/Sidebar/_SidebarItem.cshtml", childMenuItem)
+                }
+            </ul>
+        </li>
+    }
+}

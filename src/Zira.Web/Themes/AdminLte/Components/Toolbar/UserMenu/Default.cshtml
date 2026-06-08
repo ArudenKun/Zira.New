@@ -1,0 +1,22 @@
+﻿@using Volo.Abp.MultiTenancy
+@using Volo.Abp.UI.Navigation
+@using Volo.Abp.Users
+@model ApplicationMenu
+@if (Model.Items.Any())
+{
+    @foreach (var menuItem in Model.Items)
+    {
+        var elementId = string.IsNullOrEmpty(menuItem.ElementId) ? string.Empty : $"id=\"{menuItem.ElementId}\"";
+        var cssClass = string.IsNullOrEmpty(menuItem.CssClass) ? string.Empty : menuItem.CssClass;
+        var disabled = menuItem.IsDisabled ? "disabled" : string.Empty;
+        var url = string.IsNullOrEmpty(menuItem.Url) ? "#" : Url.Content(menuItem.Url);
+
+        <a class="dropdown-item d-flex align-items-center @cssClass @disabled" href="@url" target="@menuItem.Target" @Html.Raw(elementId)>
+            @if (menuItem.Icon is not null)
+            {
+                <i class="@menuItem.Icon me-2"></i>
+            }
+            @menuItem.DisplayName
+        </a>
+    }
+}

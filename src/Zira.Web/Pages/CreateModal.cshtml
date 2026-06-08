@@ -1,0 +1,16 @@
+﻿@page
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Modal
+@model Zira.Web.Pages.CreateWorkspaceModalModel
+
+@{
+    Layout = null;
+}
+<abp-dynamic-form abp-model="Workspace" asp-page="/CreateModal">
+    <abp-modal>
+        <abp-modal-header title="New Workspace"></abp-modal-header>
+        <abp-modal-body>
+            <abp-form-content />
+        </abp-modal-body>
+        <abp-modal-footer buttons="@(AbpModalButtons.Cancel|AbpModalButtons.Save)"></abp-modal-footer>
+    </abp-modal>
+</abp-dynamic-form>

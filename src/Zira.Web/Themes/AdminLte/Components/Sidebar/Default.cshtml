@@ -1,0 +1,72 @@
+﻿@using Volo.Abp.UI.Navigation
+@using Zira.Web.Themes.AdminLte.Components.Brand
+@model Volo.Abp.UI.Navigation.ApplicationMenu
+
+<aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+    <div class="sidebar-brand">
+        @(await Component.InvokeAsync<BrandViewComponent>())
+    </div>
+    <div class="sidebar-wrapper" data-overlayscrollbars="host">
+        <nav class="mt-2">
+            <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" data-accordion="false">
+                @foreach (var menuItem in Model.Items)
+                {
+                    var cssClass = menuItem.CssClass ?? string.Empty;
+                    var isActive = cssClass.Contains("active");
+                    var disabled = menuItem.IsDisabled ? "disabled" : string.Empty;
+                    var url = string.IsNullOrEmpty(menuItem.Url) ? "#" : Url.IsLocalUrl(menuItem.Url) ? Url.Content(menuItem.Url.EnsureStartsWith('~')) : menuItem.Url;
+                    var customComponentType = menuItem.GetComponentTypeOrDefault();
+                    var elementId = string.IsNullOrWhiteSpace(menuItem.ElementId) ? null : menuItem.ElementId;
+
+                    if (menuItem.IsLeaf)
+                    {
+                        if (customComponentType is not null && typeof(ViewComponent).IsAssignableFrom(customComponentType))
+                        {
+                            @(await Component.InvokeAsync(customComponentType))
+                        }
+                        else
+                        {
+                            <li class="nav-item @cssClass @disabled" id="@elementId">
+                                <a class="nav-link @(isActive ? "active" : string.Empty)" href="@url" target="@menuItem.Target">
+                                    @if (menuItem.Icon is not null)
+                                    {
+                                        <i class="nav-icon @menuItem.Icon"></i>
+                                    }
+                                    <p>@menuItem.DisplayName</p>
+                                </a>
+                            </li>
+                        }
+                    }
+                    else
+                    {
+                        if (customComponentType is not null && typeof(ViewComponent).IsAssignableFrom(customComponentType))
+                        {
+                            @(await Component.InvokeAsync(customComponentType))
+                        }
+                        else
+                        {
+                            <li class="nav-item @cssClass @disabled" id="@elementId">
+                                <a class="nav-link @(isActive ? "active" : string.Empty)" href="#" id="Menu_@(menuItem.Name)">
+                                    @if (menuItem.Icon is not null)
+                                    {
+                                        <i class="nav-icon @menuItem.Icon"></i>
+                                    }
+                                    <p>
+                                        @menuItem.DisplayName
+                                        <i class="nav-arrow bi bi-chevron-right"></i>
+                                    </p>
+                                </a>
+                                <ul class="nav nav-treeview">
+                                    @foreach (var childMenuItem in menuItem.Items)
+                                    {
+                                        @await Html.PartialAsync("~/Themes/AdminLte/Components/Sidebar/_SidebarItem.cshtml", childMenuItem)
+                                    }
+                                </ul>
+                            </li>
+                        }
+                    }
+                }
+            </ul>
+        </nav>
+    </div>
+</aside>

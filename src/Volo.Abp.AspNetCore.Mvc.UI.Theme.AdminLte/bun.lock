@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 1,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "volo.abp.aspnetcore.mvc.ui.theme.adminlte",
+      "dependencies": {
+        "admin-lte": "^4.0.0",
+      },
+    },
+  },
+  "packages": {
+    "admin-lte": ["admin-lte@4.0.0", "", {}, "sha512-vuUo9yFI0bxbWXKclLRRuAbxLn3x3PdEAcuXOnzoYQ9EoOAbedj87Fb4FPF4BV2rPLfScFEQLbWngS4WtmPZJA=="],
+  }
+}

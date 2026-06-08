@@ -1,0 +1,7 @@
+{
+  "name": "volo.abp.aspnetcore.mvc.ui.theme.adminlte",
+  "private": true,
+  "dependencies": {
+    "admin-lte": "~4.0.0"
+  }
+}

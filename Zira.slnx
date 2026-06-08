@@ -1,0 +1,22 @@
+<Solution>
+    <Folder Name="/src/">
+        <Project Path="src/Zira.Domain/Zira.Domain.csproj" />
+        <Project Path="src/Zira.Application/Zira.Application.csproj" />
+        <Project Path="src/Zira.EntityFrameworkCore/Zira.EntityFrameworkCore.csproj" />
+        <Project Path="src/Zira.Web/Zira.Web.csproj" />
+        <Project Path="src/Zira.Domain.Shared/Zira.Domain.Shared.csproj" />
+        <Project Path="src/Volo.Abp.AspNetCore.Mvc.UI.Theme.AdminLte/Volo.Abp.AspNetCore.Mvc.UI.Theme.AdminLte.csproj" />
+        <Project Path="src/Zira.Application.Contracts/Zira.Application.Contracts.csproj" />
+        <Project Path="src/Zira.HttpApi/Zira.HttpApi.csproj" />
+        <Project Path="src/Zira.HttpApi.Client/Zira.HttpApi.Client.csproj" />
+        <Project Path="src/Zira.DbMigrator/Zira.DbMigrator.csproj" />
+    </Folder>
+    <Folder Name="/test/">
+        <Project Path="test/Zira.Application.Tests/Zira.Application.Tests.csproj" />
+        <Project Path="test/Zira.Web.Tests/Zira.Web.Tests.csproj" />
+        <Project Path="test/Zira.EntityFrameworkCore.Tests/Zira.EntityFrameworkCore.Tests.csproj" />
+        <Project Path="test/Zira.TestBase/Zira.TestBase.csproj" />
+        <Project Path="test/Zira.Domain.Tests/Zira.Domain.Tests.csproj" />
+        <Project Path="test/Zira.HttpApi.Client.ConsoleTestApp/Zira.HttpApi.Client.ConsoleTestApp.csproj" />
+    </Folder>
+</Solution>

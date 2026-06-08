@@ -1,0 +1,36 @@
+﻿@using Volo.Abp.Users
+@using Zira.Web.Themes.AdminLte.Components.LanguageSwitch
+@using Zira.Web.Themes.AdminLte.Components.ThemeToggle
+@using Zira.Web.Themes.AdminLte.Components.Toolbar
+@inject ICurrentUser CurrentUser
+<nav class="app-header navbar navbar-expand bg-body">
+    <div class="container-fluid">
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" data-lte-toggle="sidebar" href="#">
+                    <i class="bi bi-list"></i>
+                </a>
+            </li>
+            @* <li class="nav-item d-none d-md-block"> *@
+            @*     <a href="#" class="nav-link"> *@
+            @*         <i class="bi bi-grid-1x2 me-1" aria-hidden="true"></i> *@
+            @*         Live preview *@
+            @*     </a> *@
+            @* </li> *@
+        </ul>
+        <ul class="navbar-nav ms-auto">
+            @(await Component.InvokeAsync<ThemeToggleViewComponent>())
+            @(await Component.InvokeAsync<LanguageSwitchViewComponent>())
+            <li class="nav-item dropdown">
+                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                    <span class="d-md-inline">@CurrentUser.UserName</span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li>
+                        @(await Component.InvokeAsync<ToolbarViewComponent>())
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</nav>

@@ -1,0 +1,10 @@
+﻿@using Volo.Abp.Ui.Branding
+@inject IBrandingProvider BrandingProvider
+
+<a class="brand-link" href="~/">
+    @if (!BrandingProvider.LogoUrl.IsNullOrWhiteSpace())
+    {
+        <img class="brand-image opacity-75 shadow" src="@BrandingProvider.LogoUrl" alt="@BrandingProvider.AppName">
+    }
+    <span class="brand-text fw-light">@BrandingProvider.AppName</span>
+</a>

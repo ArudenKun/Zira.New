@@ -1,0 +1,101 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <Import Project="..\..\common.props" />
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <AspNetCoreHostingModel>InProcess</AspNetCoreHostingModel>
+    <RootNamespace>Zira.Web</RootNamespace>
+    <AssetTargetFallback>$(AssetTargetFallback);portable-net45+win8+wp8+wpa81;</AssetTargetFallback>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
+    <GenerateRuntimeConfigurationFiles>true</GenerateRuntimeConfigurationFiles>
+    <MvcRazorExcludeRefAssembliesFromPublish>false</MvcRazorExcludeRefAssembliesFromPublish>
+    <PreserveCompilationReferences>true</PreserveCompilationReferences>
+  </PropertyGroup>
+
+  <ItemGroup Condition="Exists('./openiddict.pfx')">
+    <None Remove="openiddict.pfx" />
+    <EmbeddedResource Include="openiddict.pfx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Logs\**" />
+    <Content Remove="Logs\**" />
+    <EmbeddedResource Remove="Logs\**" />
+    <None Remove="Logs\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Pages\**\*.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Pages\**\*.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Ardalis.SmartEnum.SystemTextJson" Version="8.1.0" />
+    <PackageReference Include="AspNetCore.HealthChecks.UI" Version="9.0.0" />
+    <PackageReference Include="KubernetesClient" Version="19.0.2" />
+    <PackageReference Include="IdentityModel" Version="7.0.0" />
+    <PackageReference Include="AspNetCore.HealthChecks.UI.Client" Version="9.0.0" />
+    <PackageReference Include="AspNetCore.HealthChecks.UI.InMemory.Storage" Version="9.0.0" />
+    <PackageReference
+      Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation"
+      Version="10.0.8"
+    />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.8" />
+    <PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
+    <PackageReference Include="Serilog.Sinks.Async" Version="2.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Zira.Application\Zira.Application.csproj" />
+    <ProjectReference Include="..\Zira.HttpApi\Zira.HttpApi.csproj" />
+    <ProjectReference Include="..\Zira.EntityFrameworkCore\Zira.EntityFrameworkCore.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ServiceScan.SourceGenerator" Version="3.1.4">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Volo.Abp.AspNetCore.Mvc.UI.MultiTenancy" Version="10.4.0" />
+    <PackageReference Include="Volo.Abp.Autofac" Version="10.4.0" />
+    <PackageReference Include="Volo.Abp.AspNetCore.Serilog" Version="10.4.0" />
+    <PackageReference Include="Volo.Abp.AspNetCore.Authentication.JwtBearer" Version="10.4.0" />
+    <PackageReference Include="Volo.Abp.Swashbuckle" Version="10.4.0" />
+    <PackageReference Include="Volo.Abp.FeatureManagement.Web" Version="10.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Volo.Abp.Account.Web.OpenIddict" Version="10.4.0" />
+    <PackageReference Include="Volo.Abp.Identity.Web" Version="10.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Include="Themes\AdminLte\Components\Brand\Default.cshtml" />
+    <AdditionalFiles Include="Themes\AdminLte\Components\ContentTitle\Default.cshtml" />
+    <AdditionalFiles Include="Themes\AdminLte\Components\Header\Default.cshtml" />
+    <AdditionalFiles Include="Themes\AdminLte\Components\PageAlerts\Default.cshtml" />
+    <AdditionalFiles Include="Themes\AdminLte\Components\Sidebar\Default.cshtml" />
+    <AdditionalFiles Include="Themes\AdminLte\Components\Toolbar\Default.cshtml" />
+    <AdditionalFiles Include="Themes\AdminLte\Components\Toolbar\UserMenu\Default.cshtml" />
+    <AdditionalFiles Include="Themes\AdminLte\Layouts\Account.cshtml" />
+    <AdditionalFiles Include="Themes\AdminLte\Layouts\Application.cshtml" />
+    <AdditionalFiles Include="Themes\AdminLte\Layouts\Empty.cshtml" />
+    <AdditionalFiles Include="Themes\AdminLte\_ViewImports.cshtml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <_ContentIncludedByDefault Remove="Themes\AdminLte\Components\Menu\Default.cshtml" />
+    <_ContentIncludedByDefault Remove="Themes\AdminLte\Components\Menu\_MenuItem.cshtml" />
+    <_ContentIncludedByDefault Remove="Themes\AdminLte\Components\MainNavbar\Default.cshtml" />
+    <_ContentIncludedByDefault Remove="Themes\AdminLte\Components\Toolbar\LanguageSwitch\Default.cshtml" />
+    <_ContentIncludedByDefault Remove="Components\LayoutHooks\Theme\Default.cshtml" />
+  </ItemGroup>
+</Project>
